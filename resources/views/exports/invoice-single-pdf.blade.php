@@ -179,6 +179,37 @@
                     </td>
                     <td style="text-align: right;">Rp {{ number_format($invoice->amount, 0, ',', '.') }}</td>
                 </tr>
+                
+                @if($invoice->payment_type === 'dp')
+                    <tr style="background: #fff3cd;">
+                        <td colspan="2" style="padding: 15px;">
+                            <strong style="color: #856404;">📋 Pembayaran Bertahap (DP)</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left: 30px;">
+                            DP (Down Payment)
+                            @if($invoice->isDpPaid())
+                                <span style="color: #10b981; font-weight: bold;"> ✓ Lunas</span>
+                            @else
+                                <span style="color: #f59e0b; font-weight: bold;"> ⏳ Belum Bayar</span>
+                            @endif
+                        </td>
+                        <td style="text-align: right;">Rp {{ number_format($invoice->dp_amount, 0, ',', '.') }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left: 30px;">
+                            Sisa Pembayaran
+                            @if($invoice->status === 'paid')
+                                <span style="color: #10b981; font-weight: bold;"> ✓ Lunas</span>
+                            @else
+                                <span style="color: #ef4444; font-weight: bold;"> ⏳ Belum Bayar</span>
+                            @endif
+                        </td>
+                        <td style="text-align: right;">Rp {{ number_format($invoice->remaining_amount, 0, ',', '.') }}</td>
+                    </tr>
+                @endif
+                
                 <tr class="total-row">
                     <td><strong>TOTAL</strong></td>
                     <td style="text-align: right;"><strong>Rp {{ number_format($invoice->amount, 0, ',', '.') }}</strong></td>
@@ -187,11 +218,54 @@
         </table>
     </div>
 
-    <div class="amount-box">
-        <div class="label">Total yang harus dibayar</div>
-        <div class="amount">Rp {{ number_format($invoice->amount, 0, ',', '.') }}</div>
-        <div class="label">Jatuh Tempo: {{ $invoice->due_date->format('d F Y') }}</div>
-    </div>
+    @if($invoice->payment_type === 'dp')
+        <!-- Payment Progress for DP -->
+        <div style="margin: 30px 0; padding: 20px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #6366f1;">
+            <h4 style="margin: 0 0 15px; color: #6366f1;">📊 Progress Pembayaran</h4>
+            <div style="background: #e5e7eb; border-radius: 10px; height: 30px; overflow: hidden; position: relative;">
+                <div style="background: linear-gradient(90deg, #6366f1, #8b5cf6); height: 100%; width: {{ $invoice->payment_progress }}%; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: white; font-weight: bold; font-size: 14px;">{{ $invoice->payment_progress }}%</span>
+                </div>
+            </div>
+            <p style="margin: 10px 0 0; color: #666; font-size: 11px;">
+                Status: <strong>{{ $invoice->payment_status_text }}</strong>
+                @if($invoice->dp_paid_at)
+                    <br>DP dibayar pada: {{ $invoice->dp_paid_at->format('d F Y') }}
+                @endif
+            </p>
+        </div>
+
+        <!-- Amount Box for DP -->
+        <div class="amount-box">
+            <div class="label">
+                @if(!$invoice->isDpPaid())
+                    Yang harus dibayar sekarang (DP)
+                @elseif($invoice->status === 'partial')
+                    Sisa pembayaran yang harus dibayar
+                @else
+                    Total yang sudah dibayar
+                @endif
+            </div>
+            <div class="amount">
+                @if(!$invoice->isDpPaid())
+                    Rp {{ number_format($invoice->dp_amount, 0, ',', '.') }}
+                @elseif($invoice->status === 'partial')
+                    Rp {{ number_format($invoice->remaining_amount, 0, ',', '.') }}
+                @else
+                    Rp {{ number_format($invoice->amount, 0, ',', '.') }}
+                @endif
+            </div>
+            <div class="label">Jatuh Tempo: {{ $invoice->due_date->format('d F Y') }}</div>
+        </div>
+    @else
+        <!-- Regular Amount Box -->
+        <div class="amount-box">
+            <div class="label">Total yang harus dibayar</div>
+            <div class="amount">Rp {{ number_format($invoice->amount, 0, ',', '.') }}</div>
+            <div class="label">Jatuh Tempo: {{ $invoice->due_date->format('d F Y') }}</div>
+        </div>
+    @endif
+
 
     @if($invoice->status != 'paid')
     <div class="payment-info">

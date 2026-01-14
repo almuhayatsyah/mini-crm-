@@ -76,6 +76,7 @@
                     <th>No. Invoice</th>
                     <th>Klien</th>
                     <th>Amount</th>
+                    <th>Payment</th>
                     <th>Due Date</th>
                     <th>Status</th>
                     <th>Aksi</th>
@@ -95,6 +96,21 @@
                             </a>
                         </td>
                         <td style="font-weight: 600;">{{ $invoice->formatted_amount }}</td>
+                        <td>
+                            @if($invoice->payment_type === 'dp')
+                                <div style="min-width: 120px;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                        <span class="badge badge-info" style="font-size: 0.7rem;">DP</span>
+                                        <span style="font-size: 0.75rem; color: var(--dark-muted);">{{ $invoice->payment_progress }}%</span>
+                                    </div>
+                                    <div style="background: var(--dark-bg); border-radius: 0.5rem; height: 6px; overflow: hidden;">
+                                        <div style="background: linear-gradient(90deg, var(--primary), var(--secondary)); height: 100%; width: {{ $invoice->payment_progress }}%; transition: width 0.3s ease;"></div>
+                                    </div>
+                                </div>
+                            @else
+                                <span class="badge badge-secondary" style="font-size: 0.7rem;">Full</span>
+                            @endif
+                        </td>
                         <td>{{ $invoice->due_date->format('d M Y') }}</td>
                         <td>
                             <span class="badge badge-{{ $invoice->status_color }}">
