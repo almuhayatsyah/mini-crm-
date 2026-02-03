@@ -8,13 +8,13 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\TaskController;
 
 // Dashboard
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 // Clients
 Route::resource('clients', ClientController::class);
-Route::post('clients/{client}/generate-welcome', [ClientController::class, 'generateWelcome'])->name('clients.generate-welcome');
 
 // Subscriptions (Technical Assets)
 Route::resource('subscriptions', SubscriptionController::class);
@@ -38,6 +38,13 @@ Route::resource('expenses', ExpenseController::class);
 Route::resource('tickets', TicketController::class);
 Route::post('tickets/{ticket}/update-status', [TicketController::class, 'updateStatus'])->name('tickets.update-status');
 Route::post('tickets/{ticket}/resolve', [TicketController::class, 'markAsResolved'])->name('tickets.resolve');
+
+// Calendar & Tasks
+Route::get('/calendar', [TaskController::class, 'index'])->name('calendar.index');
+Route::get('/calendar/events', [TaskController::class, 'events'])->name('calendar.events');
+Route::get('/calendar/date/{date}', [TaskController::class, 'byDate'])->name('calendar.date');
+Route::resource('tasks', TaskController::class);
+Route::post('tasks/{task}/complete', [TaskController::class, 'complete'])->name('tasks.complete');
 
 // Exports
 use App\Http\Controllers\ExportController;

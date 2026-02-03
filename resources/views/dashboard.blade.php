@@ -92,10 +92,10 @@
 
 <!-- Widgets Row -->
 <div class="grid-3">
-    <!-- Expiring Domains -->
+    <!-- Expiring Projects -->
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title"><i class="fas fa-globe" style="margin-right: 0.5rem; color: var(--warning);"></i>Domain Segera Expired</h3>
+            <h3 class="card-title"><i class="fas fa-calendar-times" style="margin-right: 0.5rem; color: var(--warning);"></i>Project Segera Berakhir</h3>
             <a href="{{ route('subscriptions.index', ['expiring_soon' => 1]) }}" class="btn btn-sm btn-secondary">Lihat Semua</a>
         </div>
         @if($expiringDomains->count() > 0)
@@ -103,10 +103,10 @@
                 @foreach($expiringDomains as $sub)
                     <a href="{{ route('subscriptions.show', $sub) }}" class="widget-item">
                         <div class="stat-icon warning" style="width: 2.5rem; height: 2.5rem; font-size: 1rem;">
-                            <i class="fas fa-exclamation-triangle"></i>
+                            <i class="fas fa-hourglass-half"></i>
                         </div>
                         <div class="widget-item-content">
-                            <div class="widget-item-title">{{ $sub->domain }}</div>
+                            <div class="widget-item-title">{{ $sub->service->name }}</div>
                             <div class="widget-item-subtitle">{{ $sub->client->name }} - {{ $sub->days_until_expiry }} hari lagi</div>
                         </div>
                     </a>
@@ -115,7 +115,40 @@
         @else
             <div class="empty-state">
                 <i class="fas fa-check-circle"></i>
-                <p>Tidak ada domain yang segera expired 👍</p>
+                <p>Tidak ada project yang segera berakhir 👍</p>
+            </div>
+        @endif
+    </div>
+
+    <!-- Upcoming Tasks -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-tasks" style="margin-right: 0.5rem; color: var(--accent);"></i>Upcoming Tasks</h3>
+            <a href="{{ route('calendar.index') }}" class="btn btn-sm btn-secondary">Lihat Kalender</a>
+        </div>
+        @if($upcomingTasks->count() > 0)
+            <div class="widget-list">
+                @foreach($upcomingTasks as $task)
+                    <a href="{{ route('calendar.date', $task->start_datetime->format('Y-m-d')) }}" class="widget-item">
+                        <div class="stat-icon" style="width: 2.5rem; height: 2.5rem; font-size: 1rem; background: {{ $task->type_color }};">
+                            {{ $task->type_icon }}
+                        </div>
+                        <div class="widget-item-content">
+                            <div class="widget-item-title">{{ $task->title }}</div>
+                            <div class="widget-item-subtitle">
+                                {{ $task->start_datetime->format('d M, H:i') }}
+                                @if($task->assigned_to)
+                                    - 👥 {{ $task->assigned_to }}
+                                @endif
+                            </div>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        @else
+            <div class="empty-state">
+                <i class="fas fa-check-circle"></i>
+                <p>Tidak ada task upcoming 👍</p>
             </div>
         @endif
     </div>

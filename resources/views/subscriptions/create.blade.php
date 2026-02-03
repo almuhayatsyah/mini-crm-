@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Subscription')
+@section('title', 'Tambah Project/Layanan')
 
 @section('content')
 <div class="page-header">
     <div>
-        <h1 class="page-title">Tambah Subscription</h1>
-        <p class="page-subtitle">Daftarkan layanan baru untuk klien.</p>
+        <h1 class="page-title">Tambah Project/Layanan</h1>
+        <p class="page-subtitle">Daftarkan project atau layanan baru untuk klien.</p>
     </div>
     <a href="{{ route('subscriptions.index') }}" class="btn btn-secondary">
         <i class="fas fa-arrow-left"></i> Kembali
@@ -42,23 +42,26 @@
         </div>
 
         <div style="border-top: 1px solid var(--dark-border); margin: 1.5rem 0; padding-top: 1.5rem;">
-            <h4 style="margin-bottom: 1rem; color: var(--dark-muted); font-size: 0.9rem;">
-                <i class="fas fa-server" style="margin-right: 0.5rem;"></i>Informasi Aset Teknis
+            <h4 style="margin-bottom: 0.5rem; color: var(--dark-muted); font-size: 0.9rem;">
+                <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Detail Project (Opsional)
             </h4>
+            <p class="form-helper" style="margin-bottom: 1rem; color: var(--text-tertiary); font-size: 0.85rem;">
+                Isi field berikut jika relevan dengan jenis layanan. Contoh: domain untuk website, link sosmed untuk social media marketing.
+            </p>
 
             <div class="form-group">
-                <label class="form-label">Domain</label>
-                <input type="text" name="domain" class="form-control" value="{{ old('domain') }}" placeholder="Contoh: tokojaya.com">
+                <label class="form-label">Domain / URL Project</label>
+                <input type="text" name="domain" class="form-control" value="{{ old('domain') }}" placeholder="Contoh: tokojaya.com, @instagram, atau link project">
             </div>
 
             <div class="form-group">
-                <label class="form-label">Hosting Provider</label>
-                <input type="text" name="hosting_provider" class="form-control" value="{{ old('hosting_provider') }}" placeholder="Contoh: Vercel, Niagahoster, VPS">
+                <label class="form-label">Platform / Provider</label>
+                <input type="text" name="hosting_provider" class="form-control" value="{{ old('hosting_provider') }}" placeholder="Contoh: Vercel, Instagram, YouTube, Google Drive">
             </div>
 
             <div class="form-group">
-                <label class="form-label">Link Repository</label>
-                <input type="url" name="repo_link" class="form-control" value="{{ old('repo_link') }}" placeholder="https://github.com/...">
+                <label class="form-label">Link Project Files</label>
+                <input type="url" name="repo_link" class="form-control" value="{{ old('repo_link') }}" placeholder="https://github.com/... atau Google Drive link">
             </div>
         </div>
 

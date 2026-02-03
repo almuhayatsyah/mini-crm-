@@ -11,6 +11,8 @@ class Service extends Model
         'name',
         'price',
         'type',
+        'category',
+        'description',
     ];
 
     protected $casts = [
@@ -42,10 +44,47 @@ class Service extends Model
     }
 
     /**
+     * Scope for photography services
+     */
+    public function scopePhotography($query)
+    {
+        return $query->where('category', 'photography');
+    }
+
+    /**
+     * Scope for web development services
+     */
+    public function scopeWebDevelopment($query)
+    {
+        return $query->where('category', 'web_development');
+    }
+
+    /**
+     * Scope for social media advertising services
+     */
+    public function scopeSocialMediaAdvertising($query)
+    {
+        return $query->where('category', 'social_media_advertising');
+    }
+
+    /**
      * Get formatted price
      */
     public function getFormattedPriceAttribute()
     {
         return 'Rp ' . number_format($this->price, 0, ',', '.');
+    }
+
+    /**
+     * Get formatted category
+     */
+    public function getFormattedCategoryAttribute()
+    {
+        return match($this->category) {
+            'photography' => '📸 Foto/Videografi',
+            'web_development' => '💻 Web Development',
+            'social_media_advertising' => '📱 Social Media Advertising',
+            default => $this->category,
+        };
     }
 }

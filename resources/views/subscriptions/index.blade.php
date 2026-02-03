@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Aset Teknis')
+@section('title', 'Project & Layanan')
 
 @section('content')
 <div class="page-header">
     <div>
-        <h1 class="page-title">Aset Teknis</h1>
-        <p class="page-subtitle">Kelola domain, hosting, dan repository project klien.</p>
+        <h1 class="page-title">Project & Layanan</h1>
+        <p class="page-subtitle">Kelola project aktif dan layanan berlangganan klien.</p>
     </div>
     <div class="action-buttons">
         <div class="dropdown">
@@ -23,7 +23,7 @@
             </div>
         </div>
         <a href="{{ route('subscriptions.create') }}" class="btn btn-primary">
-            <i class="fas fa-plus"></i> Tambah Subscription
+            <i class="fas fa-plus"></i> Tambah Project/Layanan
         </a>
     </div>
 </div>
@@ -31,7 +31,7 @@
 @if($expiringSoonCount > 0)
     <div class="alert alert-warning">
         <i class="fas fa-exclamation-triangle"></i>
-        <strong>Perhatian!</strong> Ada {{ $expiringSoonCount }} domain yang akan expired dalam 30 hari.
+        <strong>Perhatian!</strong> Ada {{ $expiringSoonCount }} project/layanan yang akan berakhir dalam 30 hari.
         <a href="{{ route('subscriptions.index', ['expiring_soon' => 1]) }}" style="color: inherit; text-decoration: underline; margin-left: 0.5rem;">Lihat</a>
     </div>
 @endif
@@ -40,7 +40,7 @@
 <div class="filter-bar">
     <div class="search-box">
         <i class="fas fa-search"></i>
-        <input type="text" class="form-control" placeholder="Cari domain atau klien..." 
+        <input type="text" class="form-control" placeholder="Cari layanan atau klien..." 
                id="searchInput" value="{{ request('search') }}">
     </div>
     <select class="form-control" id="statusFilter">
@@ -62,8 +62,8 @@
                 <tr>
                     <th>Klien</th>
                     <th>Layanan</th>
-                    <th>Domain</th>
-                    <th>Hosting</th>
+                    <th>Detail Project</th>
+                    <th>Platform</th>
                     <th>Expired</th>
                     <th>Status</th>
                     <th>Aksi</th>
@@ -84,7 +84,9 @@
                                     {{ $sub->domain }} <i class="fas fa-external-link-alt" style="font-size: 0.7rem;"></i>
                                 </a>
                             @else
-                                -
+                                <span style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">
+                                    {{ $sub->service->formatted_category }}
+                                </span>
                             @endif
                         </td>
                         <td>{{ $sub->hosting_provider ?? '-' }}</td>

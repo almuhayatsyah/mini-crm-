@@ -3,18 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
-use App\Services\AiService;
 use App\Services\WhatsAppService;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
 {
-    protected $aiService;
     protected $waService;
 
     public function __construct()
     {
-        $this->aiService = new AiService();
         $this->waService = new WhatsAppService();
     }
 
@@ -57,18 +54,6 @@ class ClientController extends Controller
 
         $client = Client::create($validated);
 
-        // Generate AI welcome message if notes are provided
-        $welcomeMessage = null;
-        if ($client->notes) {
-            $welcomeMessage = $this->aiService->generateWelcomeMessage($client);
-        }
-
-        if ($welcomeMessage) {
-            return redirect()->route('clients.show', $client)
-                ->with('success', 'Klien berhasil ditambahkan!')
-                ->with('welcome_message', $welcomeMessage);
-        }
-
         return redirect()->route('clients.show', $client)
             ->with('success', 'Klien berhasil ditambahkan!');
     }
@@ -77,10 +62,7 @@ class ClientController extends Controller
     {
         $client->load(['subscriptions.service', 'invoices', 'tickets']);
         
-        // Get latest AI generated message
-        $latestAiLog = $client->aiLogs()->latest()->first();
-        
-        return view('clients.show', compact('client', 'latestAiLog'));
+        return view('clients.show', compact('client'));
     }
 
     public function edit(Client $client)
@@ -99,18 +81,7 @@ class ClientController extends Controller
             'notes' => 'nullable|string',
         ]);
 
-        $notesChanged = $client->notes !== $request->notes;
         $client->update($validated);
-
-        // Regenerate AI message if notes changed
-        if ($notesChanged && $client->notes) {
-            $welcomeMessage = $this->aiService->generateWelcomeMessage($client);
-            if ($welcomeMessage) {
-                return redirect()->route('clients.show', $client)
-                    ->with('success', 'Klien berhasil diupdate!')
-                    ->with('welcome_message', $welcomeMessage);
-            }
-        }
 
         return redirect()->route('clients.show', $client)
             ->with('success', 'Klien berhasil diupdate!');
@@ -121,23 +92,5 @@ class ClientController extends Controller
         $client->delete();
         return redirect()->route('clients.index')
             ->with('success', 'Klien berhasil dihapus!');
-    }
-
-    public function generateWelcome(Client $client)
-    {
-        $welcomeMessage = $this->aiService->generateWelcomeMessage($client);
-        
-        if ($welcomeMessage) {
-            return response()->json([
-                'success' => true,
-                'message' => $welcomeMessage,
-                'wa_link' => $this->waService->generateWelcomeLink($client, $welcomeMessage),
-            ]);
-        }
-
-        return response()->json([
-            'success' => false,
-            'message' => 'Gagal generate pesan. Pastikan API key sudah dikonfigurasi.',
-        ], 500);
     }
 }

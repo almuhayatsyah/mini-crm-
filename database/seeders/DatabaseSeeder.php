@@ -23,18 +23,46 @@ class DatabaseSeeder extends Seeder
             'name' => 'Website UMKM Premium',
             'price' => 500000,
             'type' => 'recurring',
+            'category' => 'web_development',
         ]);
 
         $service2 = Service::create([
             'name' => 'Landing Page Custom',
             'price' => 2000000,
             'type' => 'one_time',
+            'category' => 'web_development',
         ]);
 
         $service3 = Service::create([
             'name' => 'Maintenance & Hosting',
             'price' => 300000,
             'type' => 'recurring',
+            'category' => 'web_development',
+        ]);
+
+        // Pre-Wedding Photography Packages - TWOPAD PHOTO SERIES
+        $service4 = Service::create([
+            'name' => 'Foto Pre-Wedding - Paket Meukanciah',
+            'price' => 4600000,
+            'type' => 'one_time',
+            'category' => 'photography',
+            'description' => "Paket Premium mencakup:\n- Akad\n- Post Wedding (PW)\n- Resepsi (Intal Linto)\n- Antar Dara Baroe\n- Album 80 Lembar\n- Manoe Pucok\n- Cetak 24 inch + Bingkai (2 lembar)\n- File Photo full edit (Google Drive)\n- Cetak 12 inch + Bingkai (2 lembar)\n- Flash Disk 16 GB (File Photo)\n- Bainai",
+        ]);
+
+        $service5 = Service::create([
+            'name' => 'Foto Pre-Wedding - Paket Meukeutam',
+            'price' => 3600000,
+            'type' => 'one_time',
+            'category' => 'photography',
+            'description' => "Paket Lengkap mencakup:\n- Akad\n- Pre/Post Wedding (PW)\n- Resepsi (Intal Linto)\n- Album 80 Lembar\n- Manoe Pucok\n- Cetak 24 inch + Bingkai (2 lembar)\n- File Photo full edit (Google Drive)\n- Flashdisk 16GB (File Photo)\n- FREE STUDIO (OPSIONAL)",
+        ]);
+
+        $service6 = Service::create([
+            'name' => 'Foto Pre-Wedding - Paket Meuhasee',
+            'price' => 1700000,
+            'type' => 'one_time',
+            'category' => 'photography',
+            'description' => "Paket Hemat mencakup:\n- Akad\n- Pre/Post Wedding (PW)\n- Album 40 Lembar\n- Cetak 12 inch + Bingkai (2 lembar)\n- File Photo full edit (Google Drive)\n- Flashdisk 16GB (File Photo)",
         ]);
 
         // Create Clients

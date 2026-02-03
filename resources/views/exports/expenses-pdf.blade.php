@@ -4,96 +4,46 @@
     <meta charset="utf-8">
     <title>Laporan Pengeluaran</title>
     <style>
-        body {
-            font-family: 'DejaVu Sans', sans-serif;
-            font-size: 11px;
-            color: #333;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #f59e0b;
-            padding-bottom: 15px;
-        }
-        .header h1 {
-            margin: 0;
-            color: #f59e0b;
-            font-size: 22px;
-        }
-        .stats {
-            text-align: center;
-            margin: 20px 0;
-        }
-        .stat-box {
-            display: inline-block;
-            text-align: center;
-            padding: 10px 20px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            margin: 0 5px;
-        }
-        .stat-box .value {
-            font-size: 14px;
-            font-weight: bold;
-            color: #f59e0b;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 6px;
-            text-align: left;
-        }
-        th {
-            background-color: #f59e0b;
-            color: white;
-            font-weight: bold;
-            font-size: 10px;
-        }
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        .badge {
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 9px;
-            font-weight: bold;
-            color: white;
-        }
-        .badge-server { background: #ef4444; }
-        .badge-domain { background: #3b82f6; }
-        .badge-tools { background: #8b5cf6; }
-        .badge-ads { background: #10b981; }
-        .badge-operational { background: #6b7280; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; color: #1f2937; padding: 20px; }
+        .header { display: table; width: 100%; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 3px solid #3b82f6; }
+        .logo-section { display: table-cell; width: 100px; vertical-align: middle; }
+        .logo-section img { max-width: 110px; max-height: 60px; }
+        .company-info { display: table-cell; vertical-align: middle; padding-left: 8px; }
+        .company-info h1 { font-size: 20px; color: #111827; margin-bottom: 4px; font-weight: 700; }
+        .company-info p { font-size: 9px; color: #6b7280; line-height: 1.5; }
+        .report-title { display: table-cell; text-align: right; vertical-align: middle; }
+        .report-title h2 { font-size: 20px; color: #3b82f6; font-weight: 700; margin-bottom: 3px; }
+        .report-title p { font-size: 8px; color: #6b7280; }
+        .stats { padding: 12px; background: #fef3c7; border-radius: 6px; margin: 12px 0; text-align: center; }
+        .stats .value { font-size: 18px; font-weight: bold; color: #92400e; }
+        .stats .label { font-size: 9px; color: #78350f; margin-top: 3px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; font-size: 9px; }
+        th { background: #3b82f6; color: white; font-weight: bold; text-transform: uppercase; }
+        tr:nth-child(even) { background-color: #f9fafb; }
         .text-right { text-align: right; }
-        .footer {
-            margin-top: 20px;
-            text-align: center;
-            color: #666;
-            font-size: 9px;
-        }
+        .footer { margin-top: 15px; padding-top: 10px; border-top: 1px solid #e5e7eb; text-align: center; color: #9ca3af; font-size: 8px; }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>💰 Laporan Pengeluaran</h1>
-        <p>Tanggal Export: {{ date('d F Y H:i') }}</p>
+        <div class="logo-section">
+            <img src="{{ public_path('logo.png') }}" alt="Twopad Logo">
+        </div>
+        <div class="company-info">
+            <h1>Twopad Creative</h1>
+            <p>Creative Agency - Photography & Web Development</p>
+        </div>
+        <div class="report-title">
+            <h2>💸 LAPORAN PENGELUARAN</h2>
+            <p>Export: {{ date('d F Y H:i') }}</p>
+        </div>
     </div>
 
     <div class="stats">
-        <div class="stat-box">
-            <div class="value">Rp {{ number_format($totalExpenses, 0, ',', '.') }}</div>
-            <div>Total Pengeluaran</div>
-        </div>
-        @foreach($categoryBreakdown as $category => $amount)
-        <div class="stat-box">
-            <div class="value">Rp {{ number_format($amount, 0, ',', '.') }}</div>
-            <div>{{ ucfirst($category) }}</div>
-        </div>
-        @endforeach
+        <div class="value">Rp {{ number_format($expenses->sum('amount'), 0, ',', '.') }}</div>
+        <div class="label">Total Pengeluaran ({{ $expenses->count() }} transaksi)</div>
     </div>
 
     <table>
@@ -101,8 +51,8 @@
             <tr>
                 <th>No</th>
                 <th>Tanggal</th>
-                <th>Deskripsi</th>
                 <th>Kategori</th>
+                <th>Deskripsi</th>
                 <th style="text-align: right;">Jumlah</th>
             </tr>
         </thead>
@@ -110,23 +60,18 @@
             @foreach($expenses as $index => $expense)
             <tr>
                 <td>{{ $index + 1 }}</td>
-                <td>{{ $expense->expense_date->format('d/m/Y') }}</td>
-                <td>{{ $expense->description }}</td>
-                <td>
-                    <span class="badge badge-{{ $expense->category }}">{{ ucfirst($expense->category) }}</span>
-                </td>
+                <td>{{ $expense->date->format('d/m/Y') }}</td>
+                <td>{{ $expense->category }}</td>
+                <td>{{ Str::limit($expense->description, 40) }}</td>
                 <td class="text-right">Rp {{ number_format($expense->amount, 0, ',', '.') }}</td>
             </tr>
             @endforeach
-            <tr style="font-weight: bold; background: #fef3c7;">
-                <td colspan="4" class="text-right">TOTAL</td>
-                <td class="text-right">Rp {{ number_format($totalExpenses, 0, ',', '.') }}</td>
-            </tr>
         </tbody>
     </table>
 
     <div class="footer">
-        <p>Mini CRM - Total {{ $expenses->count() }} pengeluaran - Exported on {{ date('d F Y H:i:s') }}</p>
+        <p>Twopad CRM - Total {{ $expenses->count() }} pengeluaran - Exported on {{ date('d F Y H:i:s') }}</p>
+        <p>Pertanyaan? Hubungi WA: 081324312332 | 085256044931</p>
     </div>
 </body>
 </html>

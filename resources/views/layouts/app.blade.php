@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - Mini CRM</title>
+    <title>@yield('title', 'Dashboard') - Twopad CRM</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -483,38 +483,6 @@
             color: var(--primary);
         }
 
-        /* AI Message Box */
-        .ai-message-box {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .ai-message-header {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .ai-message-content {
-            background: var(--dark-bg);
-            border-radius: 0.5rem;
-            padding: 1rem;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            white-space: pre-wrap;
-        }
-
-        .ai-message-actions {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1rem;
-        }
 
         /* Filter Bar */
         .filter-bar {
@@ -845,14 +813,6 @@
                 font-size: 0.75rem;
             }
 
-            .ai-message-actions {
-                flex-direction: column;
-            }
-
-            .ai-message-actions .btn {
-                width: 100%;
-            }
-
             .tabs {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
@@ -1106,6 +1066,7 @@
             text-align: center;
         }
     </style>
+    @stack('styles')
 </head>
 <body>
     <!-- Hamburger Menu Button -->
@@ -1119,8 +1080,8 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="sidebar-logo">
-            <i class="fas fa-rocket"></i>
-            <span>Mini CRM Ayat</span>
+            <img src="{{ asset('logo.png') }}" alt="Twopad Logo" style="height: 40px; width: auto;">
+            <span>Twopad CRM</span>
         </div>
 
         <nav>
@@ -1139,11 +1100,19 @@
                     <span>Klien</span>
                 </a>
                 <a href="{{ route('subscriptions.index') }}" class="nav-link {{ request()->routeIs('subscriptions.*') ? 'active' : '' }}">
-                    <i class="fas fa-server"></i>
-                    <span>Aset Teknis</span>
+                    <i class="fas fa-briefcase"></i>
+                    <span>Project & Layanan</span>
                     @php $expCount = \App\Models\Subscription::expiringSoon()->count(); @endphp
                     @if($expCount > 0)
                         <span class="nav-badge">{{ $expCount }}</span>
+                    @endif
+                </a>
+                <a href="{{ route('calendar.index') }}" class="nav-link {{ request()->routeIs('calendar.*') || request()->routeIs('tasks.*') ? 'active' : '' }}">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Kalender Kerja</span>
+                    @php $pendingTaskCount = \App\Models\Task::pending()->upcoming(7)->count(); @endphp
+                    @if($pendingTaskCount > 0)
+                        <span class="nav-badge">{{ $pendingTaskCount }}</span>
                     @endif
                 </a>
             </div>
@@ -1198,31 +1167,10 @@
             </div>
         @endif
 
-        @if(session('welcome_message'))
-            <div class="ai-message-box">
-                <div class="ai-message-header">
-                    <i class="fas fa-robot"></i>
-                    AI Generated Welcome Message
-                </div>
-                <div class="ai-message-content">{{ session('welcome_message') }}</div>
-                <div class="ai-message-actions">
-                    <button class="btn btn-whatsapp" onclick="copyToWhatsApp('{{ session('welcome_message') }}')">
-                        <i class="fab fa-whatsapp"></i> Copy & Buka WhatsApp
-                    </button>
-                </div>
-            </div>
-        @endif
-
         @yield('content')
     </main>
 
     <script>
-        function copyToWhatsApp(message) {
-            navigator.clipboard.writeText(message).then(() => {
-                alert('Pesan berhasil dicopy! Silakan paste di WhatsApp.');
-            });
-        }
-
         // Toggle Sidebar for mobile/tablet
         function toggleSidebar() {
             const sidebar = document.querySelector('.sidebar');
@@ -1277,6 +1225,7 @@
         });
     </script>
 
+    @stack('scripts')
     @yield('scripts')
 </body>
 </html>

@@ -27,7 +27,7 @@
         </div>
 
         <div class="form-group">
-            <label class="form-label">Nama Bisnis/Toko</label>
+            <label class="form-label">Nama Personal/Toko</label>
             <input type="text" name="business_name" class="form-control" value="{{ old('business_name', $client->business_name) }}">
         </div>
 

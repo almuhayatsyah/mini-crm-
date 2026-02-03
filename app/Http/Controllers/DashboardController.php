@@ -7,6 +7,7 @@ use App\Models\Invoice;
 use App\Models\Expense;
 use App\Models\Subscription;
 use App\Models\Ticket;
+use App\Models\Task;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -59,6 +60,13 @@ class DashboardController extends Controller
                 ->sum('amount');
         }
 
+        // Upcoming Tasks
+        $upcomingTasks = Task::with(['client', 'subscription'])
+            ->pending()
+            ->upcoming(7)
+            ->limit(5)
+            ->get();
+
         return view('dashboard', compact(
             'totalPaidInvoices',
             'totalExpenses',
@@ -75,7 +83,8 @@ class DashboardController extends Controller
             'leadClients',
             'monthlyRevenue',
             'monthlyExpenses',
-            'monthLabels'
+            'monthLabels',
+            'upcomingTasks'
         ));
     }
 }

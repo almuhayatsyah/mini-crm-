@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Subscription')
+@section('title', 'Detail Project/Layanan')
 
 @section('content')
 <div class="page-header">
     <div>
-        <h1 class="page-title">{{ $subscription->domain ?? 'Subscription #' . $subscription->id }}</h1>
-        <p class="page-subtitle">{{ $subscription->client->name }} - {{ $subscription->service->name ?? 'No Service' }}</p>
+        <h1 class="page-title">{{ $subscription->service->name }}</h1>
+        <p class="page-subtitle">{{ $subscription->client->name }}{{ $subscription->domain ? ' - ' . $subscription->domain : '' }}</p>
     </div>
     <div class="action-buttons">
         <a href="{{ route('subscriptions.edit', $subscription) }}" class="btn btn-primary">
@@ -25,14 +25,14 @@
 @if($subscription->isDomainExpiringSoon())
     <div class="alert alert-warning">
         <i class="fas fa-exclamation-triangle"></i>
-        <strong>Domain akan expired!</strong> Tersisa {{ $subscription->days_until_expiry }} hari lagi ({{ $subscription->expired_at->format('d M Y') }}).
+        <strong>Project akan berakhir!</strong> Tersisa {{ $subscription->days_until_expiry }} hari lagi ({{ $subscription->expired_at->format('d M Y') }}).
     </div>
 @endif
 
 <div class="grid-2">
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title"><i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Detail Subscription</h3>
+            <h3 class="card-title"><i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Informasi Project</h3>
             <span class="badge badge-{{ $subscription->status == 'active' ? 'success' : ($subscription->status == 'expired' ? 'danger' : 'warning') }}">
                 {{ ucfirst($subscription->status) }}
             </span>
@@ -75,11 +75,11 @@
 
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title"><i class="fas fa-server" style="margin-right: 0.5rem;"></i>Aset Teknis</h3>
+            <h3 class="card-title"><i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Detail Project (Opsional)</h3>
         </div>
         <div class="detail-list">
             <div class="detail-item">
-                <span class="detail-label">Domain</span>
+                <span class="detail-label">Domain / URL</span>
                 <span class="detail-value">
                     @if($subscription->domain)
                         <a href="https://{{ $subscription->domain }}" target="_blank" style="color: var(--accent);">
@@ -91,15 +91,15 @@
                 </span>
             </div>
             <div class="detail-item">
-                <span class="detail-label">Hosting</span>
+                <span class="detail-label">Platform</span>
                 <span class="detail-value">{{ $subscription->hosting_provider ?? '-' }}</span>
             </div>
             <div class="detail-item">
-                <span class="detail-label">Repository</span>
+                <span class="detail-label">Project Files</span>
                 <span class="detail-value">
                     @if($subscription->repo_link)
                         <a href="{{ $subscription->repo_link }}" target="_blank" style="color: var(--primary);">
-                            <i class="fab fa-github"></i> View Repository
+                            <i class="fas fa-link"></i> View Files
                         </a>
                     @else
                         -

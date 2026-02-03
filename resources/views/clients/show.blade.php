@@ -67,52 +67,8 @@
 
         @if($client->notes)
             <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--dark-border);">
-                <p style="color: var(--dark-muted); font-size: 0.8rem; margin-bottom: 0.5rem;">Catatan AI:</p>
+                <p style="color: var(--dark-muted); font-size: 0.8rem; margin-bottom: 0.5rem;">Catatan:</p>
                 <p style="font-size: 0.9rem; line-height: 1.6;">{{ $client->notes }}</p>
-            </div>
-        @endif
-    </div>
-
-    <!-- AI Welcome Message -->
-    <div class="card" style="grid-column: span 2;">
-        <div class="card-header">
-            <h3 class="card-title"><i class="fas fa-robot" style="margin-right: 0.5rem; color: var(--primary);"></i>AI Welcome Message</h3>
-            <button class="btn btn-sm btn-primary" onclick="generateNewMessage()">
-                <i class="fas fa-sync-alt"></i> Generate Baru
-            </button>
-        </div>
-
-        @if($latestAiLog)
-            <div class="ai-message-box" style="margin-bottom: 0;">
-                <div class="ai-message-content" id="aiMessage">{{ $latestAiLog->generated_message }}</div>
-                <div class="ai-message-actions">
-                    <button class="btn btn-whatsapp" onclick="openWhatsApp()">
-                        <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
-                    </button>
-                    <button class="btn btn-secondary" onclick="copyMessage()">
-                        <i class="fas fa-copy"></i> Copy
-                    </button>
-                </div>
-                <p style="color: var(--dark-muted); font-size: 0.75rem; margin-top: 1rem;">
-                    Generated: {{ $latestAiLog->created_at->format('d M Y H:i') }} • Tokens: {{ $latestAiLog->tokens_used }}
-                </p>
-            </div>
-        @else
-            <div class="empty-state" id="emptyMessage">
-                <i class="fas fa-robot"></i>
-                <h3>Belum ada pesan AI</h3>
-                <p>Klik "Generate Baru" untuk membuat pesan welcome yang dipersonalisasi.</p>
-            </div>
-            <div class="ai-message-box" id="generatedMessageBox" style="display: none; margin-bottom: 0;">
-                <div class="ai-message-content" id="aiMessage"></div>
-                <div class="ai-message-actions">
-                    <button class="btn btn-whatsapp" onclick="openWhatsApp()">
-                        <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
-                    </button>
-                    <button class="btn btn-secondary" onclick="copyMessage()">
-                        <i class="fas fa-copy"></i> Copy
-                    </button>
-                </div>
             </div>
         @endif
     </div>
@@ -279,61 +235,11 @@
 
 @section('scripts')
 <script>
-    let currentMessage = '{{ $latestAiLog ? addslashes($latestAiLog->generated_message) : '' }}';
-
     function showTab(tabId, element) {
         document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
         document.getElementById(tabId).style.display = 'block';
         element.classList.add('active');
-    }
-
-    function generateNewMessage() {
-        const btn = event.target;
-        btn.innerHTML = '<span class="spinner"></span> Generating...';
-        btn.disabled = true;
-
-        fetch('{{ route('clients.generate-welcome', $client) }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            }
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                currentMessage = data.message;
-                document.getElementById('aiMessage').textContent = data.message;
-                
-                const emptyEl = document.getElementById('emptyMessage');
-                if (emptyEl) emptyEl.style.display = 'none';
-                
-                const msgBox = document.getElementById('generatedMessageBox');
-                if (msgBox) msgBox.style.display = 'block';
-            } else {
-                alert('Gagal generate: ' + data.message);
-            }
-        })
-        .catch(err => {
-            alert('Error: ' + err.message);
-        })
-        .finally(() => {
-            btn.innerHTML = '<i class="fas fa-sync-alt"></i> Generate Baru';
-            btn.disabled = false;
-        });
-    }
-
-    function copyMessage() {
-        navigator.clipboard.writeText(currentMessage).then(() => {
-            alert('Pesan berhasil dicopy!');
-        });
-    }
-
-    function openWhatsApp() {
-        const phone = '{{ $client->phone }}';
-        const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(currentMessage);
-        window.open(url, '_blank');
     }
 </script>
 @endsection

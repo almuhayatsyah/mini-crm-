@@ -6,7 +6,7 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Tambah Klien Baru</h1>
-        <p class="page-subtitle">Isi data klien baru. AI akan otomatis generate pesan welcome personal.</p>
+        <p class="page-subtitle">Isi data klien baru</p>
     </div>
     <a href="{{ route('clients.index') }}" class="btn btn-secondary">
         <i class="fas fa-arrow-left"></i> Kembali
@@ -27,7 +27,7 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Nama Bisnis/Toko</label>
+                <label class="form-label">Nama Bisnis/Personal</label>
                 <input type="text" name="business_name" class="form-control" value="{{ old('business_name') }}" placeholder="Contoh: Toko Elektronik Jaya">
             </div>
 
@@ -55,14 +55,9 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Catatan untuk AI 🤖</label>
-                <textarea name="notes" class="form-control" rows="4" placeholder="Tulis info unik tentang klien untuk personalisasi pesan AI...
-
-Contoh:
-- Pak Budi, usia 50 tahun, orangnya formal
-- Anak muda, suka yang santai dan friendly
-- Bisnis kuliner, butuh website menu">{{ old('notes') }}</textarea>
-                <p class="form-helper">AI akan baca catatan ini untuk generate pesan WhatsApp yang personal. Misal: jika ditulis "formal" maka AI akan pakai bahasa sopan.</p>
+                <label class="form-label">Catatan</label>
+                <textarea name="notes" class="form-control" rows="4" placeholder="Catatan internal tentang klien...">{{ old('notes') }}</textarea>
+                <p class="form-helper">Informasi tambahan yang perlu diingat tentang klien ini</p>
             </div>
 
             <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
@@ -82,15 +77,6 @@ Contoh:
             <p><strong>📱 Format Telepon:</strong></p>
             <p style="margin-bottom: 1rem;">Gunakan format 62xxx tanpa + atau spasi. Contoh: 628123456789</p>
             
-            <p><strong>🤖 Catatan untuk AI:</strong></p>
-            <p style="margin-bottom: 1rem;">Semakin detail catatan, semakin personal pesan yang dihasilkan AI:</p>
-            <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-                <li>Sebutkan usia/generasi (misal: "anak muda" atau "bapak-bapak")</li>
-                <li>Sebutkan preferensi komunikasi (formal/santai)</li>
-                <li>Sebutkan industri bisnis mereka</li>
-                <li>Info unik lainnya yang bisa jadi bahan personalisasi</li>
-            </ul>
-
             <p><strong>📊 Status Lifecycle:</strong></p>
             <ul style="padding-left: 1.5rem;">
                 <li><span class="badge badge-info">Lead</span> = Prospek baru, belum jadi klien</li>

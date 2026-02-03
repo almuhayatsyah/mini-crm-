@@ -7,9 +7,16 @@ use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $services = Service::withCount('subscriptions')->get();
+        $query = Service::withCount('subscriptions');
+        
+        // Filter by category if provided
+        if ($request->has('category') && in_array($request->category, ['photography', 'web_development'])) {
+            $query->where('category', $request->category);
+        }
+        
+        $services = $query->get();
         return view('services.index', compact('services'));
     }
 
@@ -24,6 +31,8 @@ class ServiceController extends Controller
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'type' => 'required|in:recurring,one_time',
+            'category' => 'required|in:photography,web_development,social_media_advertising',
+            'description' => 'nullable|string',
         ]);
 
         Service::create($validated);
@@ -43,6 +52,8 @@ class ServiceController extends Controller
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'type' => 'required|in:recurring,one_time',
+            'category' => 'required|in:photography,web_development,social_media_advertising',
+            'description' => 'nullable|string',
         ]);
 
         $service->update($validated);

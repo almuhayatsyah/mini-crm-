@@ -26,6 +26,9 @@ class SubscriptionController extends Controller
                 $q->where('domain', 'like', '%' . $request->search . '%')
                   ->orWhereHas('client', function ($cq) use ($request) {
                       $cq->where('name', 'like', '%' . $request->search . '%');
+                  })
+                  ->orWhereHas('service', function ($sq) use ($request) {
+                      $sq->where('name', 'like', '%' . $request->search . '%');
                   });
             });
         }

@@ -2,66 +2,43 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Daftar Tiket Support</title>
+    <title>Laporan Tiket</title>
     <style>
-        body {
-            font-family: 'DejaVu Sans', sans-serif;
-            font-size: 11px;
-            color: #333;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #8b5cf6;
-            padding-bottom: 15px;
-        }
-        .header h1 {
-            margin: 0;
-            color: #8b5cf6;
-            font-size: 22px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 6px;
-            text-align: left;
-        }
-        th {
-            background-color: #8b5cf6;
-            color: white;
-            font-weight: bold;
-            font-size: 10px;
-        }
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        .badge {
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 9px;
-            font-weight: bold;
-            color: white;
-        }
-        .badge-success { background: #10b981; }
-        .badge-warning { background: #f59e0b; }
-        .badge-danger { background: #ef4444; }
-        .footer {
-            margin-top: 20px;
-            text-align: center;
-            color: #666;
-            font-size: 9px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; color: #1f2937; padding: 20px; }
+        .header { display: table; width: 100%; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 3px solid #3b82f6; }
+        .logo-section { display: table-cell; width: 100px; vertical-align: middle; }
+        .logo-section img { max-width: 110px; max-height: 60px; }
+        .company-info { display: table-cell; vertical-align: middle; padding-left: 8px; }
+        .company-info h1 { font-size: 20px; color: #111827; margin-bottom: 4px; font-weight: 700; }
+        .company-info p { font-size: 9px; color: #6b7280; line-height: 1.5; }
+        .report-title { display: table-cell; text-align: right; vertical-align: middle; }
+        .report-title h2 { font-size: 20px; color: #3b82f6; font-weight: 700; margin-bottom: 3px; }
+        .report-title p { font-size: 8px; color: #6b7280; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; font-size: 9px; }
+        th { background: #3b82f6; color: white; font-weight: bold; text-transform: uppercase; }
+        tr:nth-child(even) { background-color: #f9fafb; }
+        .badge { padding: 2px 6px; border-radius: 3px; font-size: 8px; font-weight: bold; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-success { background: #dcfce7; color: #166534; }
+        .footer { margin-top: 15px; padding-top: 10px; border-top: 1px solid #e5e7eb; text-align: center; color: #9ca3af; font-size: 8px; }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>🎫 Daftar Tiket Support</h1>
-        <p>Tanggal Export: {{ date('d F Y H:i') }}</p>
-        <p>Total: {{ $tickets->count() }} tiket</p>
+        <div class="logo-section">
+            <img src="{{ public_path('logo.png') }}" alt="Twopad Logo">
+        </div>
+        <div class="company-info">
+            <h1>Twopad Creative</h1>
+            <p>Creative Agency - Photography & Web Development</p>
+        </div>
+        <div class="report-title">
+            <h2>🎫 LAPORAN TIKET</h2>
+            <p>Export: {{ date('d F Y H:i') }}</p>
+        </div>
     </div>
 
     <table>
@@ -70,10 +47,9 @@
                 <th>No</th>
                 <th>Klien</th>
                 <th>Subject</th>
+                <th>Prioritas</th>
                 <th>Status</th>
                 <th>Dibuat</th>
-                <th>Diselesaikan</th>
-                <th>Waktu Penyelesaian</th>
             </tr>
         </thead>
         <tbody>
@@ -81,22 +57,34 @@
             <tr>
                 <td>{{ $index + 1 }}</td>
                 <td>{{ $ticket->client->name }}</td>
-                <td>{{ $ticket->subject }}</td>
+                <td>{{ Str::limit($ticket->subject, 40) }}</td>
                 <td>
-                    <span class="badge badge-{{ $ticket->status == 'closed' ? 'success' : ($ticket->status == 'in_progress' ? 'warning' : 'danger') }}">
-                        {{ $ticket->status_label }}
-                    </span>
+                    @if($ticket->priority == 'high')
+                        <span class="badge badge-danger">High</span>
+                    @elseif($ticket->priority == 'medium')
+                        <span class="badge badge-warning">Medium</span>
+                    @else
+                        <span class="badge badge-success">Low</span>
+                    @endif
                 </td>
-                <td>{{ $ticket->created_at->format('d/m/Y H:i') }}</td>
-                <td>{{ $ticket->resolved_at ? $ticket->resolved_at->format('d/m/Y H:i') : '-' }}</td>
-                <td>{{ $ticket->resolution_time ?? '-' }}</td>
+                <td>
+                    @if($ticket->status == 'open')
+                        <span class="badge badge-danger">Open</span>
+                    @elseif($ticket->status == 'in_progress')
+                        <span class="badge badge-warning">In Progress</span>
+                    @else
+                        <span class="badge badge-success">Closed</span>
+                    @endif
+                </td>
+                <td>{{ $ticket->created_at->format('d/m/Y') }}</td>
             </tr>
             @endforeach
         </tbody>
     </table>
 
     <div class="footer">
-        <p>Mini CRM - Exported on {{ date('d F Y H:i:s') }}</p>
+        <p>Twopad CRM - Exported on {{ date('d F Y H:i:s') }}</p>
+        <p>Pertanyaan? Hubungi WA: 081324312332 | 085256044931</p>
     </div>
 </body>
 </html>
